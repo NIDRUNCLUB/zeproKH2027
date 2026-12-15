@@ -176,7 +176,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .perk h3 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; }
 .perk p { margin: 0; }
 .perk__img { border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; background: #dfeff4; }
-.perk__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 1.3%; }
+.perk__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 1.9%; }
 .perk__icon { width: 64px; height: 64px; border-radius: 16px; background: var(--navy); display: grid; place-items: center; }
 .perk__icon svg { width: 38px; height: 38px; fill: none; stroke: var(--yellow); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 860px) { .perks { grid-template-columns: 1fr 1fr; } .perk--tee { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: center; } }
