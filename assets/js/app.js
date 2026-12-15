@@ -288,19 +288,53 @@
         '<span><b>' + esc(c.label) + '</b><span class="cat__price"><small>NT$</small>' + Number(c.price).toLocaleString('en-US') + '</span></span></label>';
     }).join('');
     renderPayDates();
+    renderAddonItems();
   }
 
-  /* 匯款日期：今天往前 14 天（不早於大會開放報名 12/11） */
+  /* 官網加購品項：勾選＋數量 */
+  var ADDONS = C.addons || [];
+  function renderAddonItems() {
+    var box = $('#addonItems');
+    if (!box) return;
+    var max = C.addonQtyMax || 5, qty = '';
+    for (var q = 1; q <= max; q++) qty += '<option value="' + q + '">' + q + ' 個</option>';
+    box.innerHTML = ADDONS.map(function (a) {
+      return '<div class="addon">' +
+        '<label class="choice choice--check"><input type="checkbox" name="addonItem" value="' + esc(a.id) + '">' +
+        '<span><b>' + esc(a.name) + '</b><span class="addon__price"><small>NT$</small>' + Number(a.price).toLocaleString('en-US') + '</span></span></label>' +
+        '<select class="addon__qty" data-qty="' + esc(a.id) + '" aria-label="' + esc(a.name) + ' 數量" disabled>' + qty + '</select>' +
+        '</div>';
+    }).join('');
+  }
+  function selectedAddons() {
+    var out = [];
+    ADDONS.forEach(function (a) {
+      var cb = $('#addonItems input[value="' + a.id + '"]');
+      if (!cb || !cb.checked) return;
+      var sel = $('#addonItems select[data-qty="' + a.id + '"]');
+      var n = Math.max(1, Math.min(C.addonQtyMax || 5, parseInt(sel && sel.value, 10) || 1));
+      out.push({ id: a.id, name: a.name, short: a.short || a.name, price: a.price, qty: n });
+    });
+    return out;
+  }
+  function addonText(items) {
+    return items.map(function (i) { return i.short + '×' + i.qty; }).join('、');
+  }
+
+  /* 匯款日期：今天往前，最早到 NID 開放收單那天（config.payFrom）；每天自動多一天 */
+  var PAY_FROM = C.payFrom || (OPEN_AT ? isoDay(OPEN_AT) : '2026-12-15');
+  var payDay = '';
   function renderPayDates() {
     var sel = $('#f-paydate');
     var keep = sel.value;
     var today = isoDay(new Date());
     var opts = ['<option value="">請選擇</option>'];
     var t = new Date(today + 'T12:00:00+08:00');
+    payDay = today;
     for (var i = 0; i < 15; i++) {
       var d = new Date(t.getTime() - i * 86400000);
       var iso = isoDay(d);
-      if (iso < '2026-12-11') break;
+      if (iso < PAY_FROM) break;
       opts.push('<option value="' + iso + '">' + dayLabel(iso) + (i === 0 ? ' 今天' : i === 1 ? ' 昨天' : '') + '</option>');
     }
     sel.innerHTML = opts.join('');
@@ -320,6 +354,11 @@
       $('#refClassLabel').innerHTML = '朋友的班級 <i>必填</i>';
     }
     $('#rowAddon').hidden = radioVal('addon') !== 'yes';
+    $$('#addonItems .addon').forEach(function (row) {
+      var cb = row.querySelector('input'), sel = row.querySelector('select');
+      sel.disabled = !cb.checked;
+      if (!cb.checked) sel.value = '1';
+    });
   }
 
   /* ---------- 費用 */
@@ -333,7 +372,8 @@
     var cat = catByKey[radioVal('categoryKey')];
     var member = radioVal('member');
     var addonSel = radioVal('addon');
-    var addon = addonSel === 'yes' ? (parseInt(digits(val('f-addon')), 10) || 0) : 0;
+    var items = addonSel === 'yes' ? selectedAddons() : [];
+    var addon = items.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
     var entry = cat ? cat.price : 0;
     var chip = cat ? C.chipDeposit : 0;
     var ship = shipFor(member);
@@ -341,9 +381,9 @@
     lines.push(cat ? { k: '報名費・' + cat.label, v: entry } : { k: '報名費（請選組別）', v: null });
     lines.push({ k: '晶片押金', v: C.chipDeposit, muted: !cat });
     lines.push(member ? { k: '運費・' + MEMBER_LABEL[member], v: ship } : { k: '運費（請選身分）', v: null });
-    if (addonSel === 'yes') lines.push({ k: '官網加價購', v: addon || null });
+    if (addonSel === 'yes') lines.push(items.length ? { k: '官網加價購・' + addonText(items), v: addon } : { k: '官網加價購（請勾品項）', v: null });
     var ready = !!cat && !!member && !!addonSel && (addonSel === 'no' || addon > 0);
-    return { lines: lines, entry: entry, chip: chip, ship: ship, addon: addon, total: entry + chip + ship + addon, ready: ready };
+    return { lines: lines, entry: entry, chip: chip, ship: ship, addon: addon, items: items, total: entry + chip + ship + addon, ready: ready };
   }
   function renderFee() {
     var f = calcFee();
@@ -366,7 +406,7 @@
       email: val('f-email'),
       categoryKey: radioVal('categoryKey'),
       addon: radioVal('addon'),
-      addonAmount: digits(val('f-addon')),
+      addonItems: radioVal('addon') === 'yes' ? selectedAddons() : [],
       payDate: val('f-paydate'),
       last5: val('f-last5'),
       note: val('f-note'),
@@ -391,11 +431,7 @@
     else if (!EMAIL_RE.test(v.email)) e.email = 'Email 格式不對，請再確認';
     if (!catByKey[v.categoryKey]) e.categoryKey = '請選擇組別';
     if (!v.addon) e.addon = '請選擇有沒有在官網加價購';
-    else if (v.addon === 'yes') {
-      var n = parseInt(v.addonAmount || '0', 10);
-      if (!n) e.addonAmount = '請填加價購金額';
-      else if (n > C.addonMax) e.addonAmount = '金額太大，請再確認';
-    }
+    else if (v.addon === 'yes' && !v.addonItems.length) e.addonItems = '請勾選你在官網加購的品項';
     if (!v.payDate) e.payDate = '請選擇匯款日期';
     if (!v.last5) e.last5 = '請填匯款帳號後五碼';
     else if (!/^\d{5}$/.test(v.last5)) e.last5 = '後五碼是 5 個數字';
@@ -404,7 +440,7 @@
     return e;
   }
 
-  var ORDER = ['member', 'className', 'refName', 'refClass', 'name', 'phone', 'email', 'categoryKey', 'addon', 'addonAmount', 'payDate', 'last5', 'confirmLink'];
+  var ORDER = ['member', 'className', 'refName', 'refClass', 'name', 'phone', 'email', 'categoryKey', 'addon', 'addonItems', 'payDate', 'last5', 'confirmLink'];
   function showErrors(errors, all) {
     ORDER.forEach(function (k) {
       var box = $('[data-err="' + k + '"]');
@@ -463,6 +499,7 @@
       '<dt>姓名</dt><dd>' + esc(v.name) + '</dd>' +
       '<dt>身分</dt><dd>' + esc(whoText(v)) + '</dd>' +
       '<dt>組別</dt><dd>' + esc(cat.label) + '</dd>' +
+      (v.addon === 'yes' ? '<dt>官網加購</dt><dd>' + esc(addonText(f.items)) + '・' + money(f.addon) + '</dd>' : '') +
       '<dt>應匯金額</dt><dd class="total">' + money(f.total) + '</dd>' +
       '<dt>匯款</dt><dd>' + esc(dayLabel(v.payDate)) + '・後五碼 ' + esc(v.last5) + '</dd>';
     $('#reviewEmail').textContent = v.email;
@@ -477,7 +514,11 @@
 
   function payload(v, f) {
     var data = JSON.parse(JSON.stringify(v));
-    data.addonAmount = v.addon === 'yes' ? parseInt(v.addonAmount, 10) : 0;
+    data.addonAmount = v.addon === 'yes' ? f.addon : 0;
+    data.addonItems = (f.items || []).map(function (i) { return { id: i.id, qty: i.qty }; });
+    data.addonText = addonText(f.items || []);
+    // 品項先寫進備註（試算表「備註」欄看得到）
+    if (v.addon === 'yes' && data.addonText) data.note = '加購：' + data.addonText + (v.note ? '；' + v.note : '');
     data.memberLabel = MEMBER_LABEL[v.member] || '';
     data.fee = { entry: f.entry, chip: f.chip, shipping: f.ship, addon: f.addon, total: f.total };
     data.submittedAt = new Date().toISOString();
@@ -639,7 +680,6 @@
     form.addEventListener('input', function (e) {
       var t = e.target;
       if (t.id === 'f-last5') t.value = digits(t.value).slice(0, 5);
-      if (t.id === 'f-addon') t.value = digits(t.value).slice(0, 5);
       if (t.id === 'f-phone') t.value = t.value.replace(/[^\d\-\s()]/g, '').slice(0, 12);
       refresh();
     });
@@ -685,7 +725,7 @@
 
     refresh();
     renderPhase();
-    setInterval(renderPhase, 30000);
+    setInterval(function () { renderPhase(); if (isoDay(new Date()) !== payDay) renderPayDates(); }, 30000);
     setInterval(renderCountdown, 1000);
   }
 

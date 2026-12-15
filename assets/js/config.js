@@ -13,7 +13,9 @@ window.RACE_CONFIG = {
   /* NID 收單時間（台灣時間）。開放前按鈕和匯款回報會鎖住，截止時間一到自動關閉。
    * apps-script/Code.gs 的 OPEN_AT / DEADLINE 要設成一樣。
    * 測試：網址後面加 #test（例：…/zeproKH2027/#test），送出的資料會標成【測試】。 */
-  openAt: '2026-12-15T15:00:00+08:00',
+  openAt: '2026-12-15T16:30:00+08:00',
+  /* 匯款日期最早到這天（NID 開放收單日），之後每天自動多一天 */
+  payFrom: '2026-12-15',
   deadline: '2026-12-18T23:59:59+08:00',
 
   /* 全統運動報名網的 NID 團報連結（團隊聯絡人建立團隊後拿到的網址）。
@@ -42,6 +44,18 @@ window.RACE_CONFIG = {
 
   /* 在官網「加價購」的金額上限（防打錯） */
   addonMax: 20000,
+  /* 官網加購商品（全統官網「加購商品」頁的限時加購價）。團體旗幟 300 是整團加購，不放 */
+  addons: [
+    { id: 'tee', name: '高雄限定慢跑上衣', short: '慢跑上衣', price: 390 },
+    { id: 'tank', name: '高雄限定慢跑背心', short: '慢跑背心', price: 390 },
+    { id: 'shorts', name: '馬拉松紀念短褲', short: '紀念短褲', price: 390 },
+    { id: 'cap', name: '高雄限定運動帽', short: '運動帽', price: 390 },
+    { id: 'towel', name: '高雄限定運動浴巾', short: '運動浴巾', price: 380 },
+    { id: 'bag', name: '高雄限定旅行袋', short: '旅行袋', price: 780 },
+    { id: 'poncho', name: '高雄限定新版馬拉松斗篷', short: '馬拉松斗篷', price: 790 },
+    { id: 'jacket', name: '輕量慢跑收納外套', short: '收納外套', price: 890 }
+  ],
+  addonQtyMax: 5,
 
   /* 匯款資訊 */
   bank: {
