@@ -52,9 +52,6 @@ window.RACE_CONFIG = {
     account: '7165-4022-7006'
   },
 
-  /* 30 人團報福利：30 人 1 頂帳篷、60 人 2 頂（最多 2 頂）。首頁「團報進度」用 */
-  team: { tentAt: [30, 60] },
-
   /* 報名組別。key 不要改；Code.gs 的 CATEGORIES 要一樣。 */
   categories: [
     { key: '21K-V', dist: '21K', plan: '超值組', label: '21K 超值組', price: 1180 },
@@ -70,12 +67,46 @@ window.RACE_CONFIG = {
     '4K':  { start: '06:35', limit: '1 小時', rule: '不限年齡', groups: '不計名次' }
   },
 
-  /* 大會圖片（直接連大會網站） */
+  /* 大會圖片（直接連大會網站 ctrunstorage）。h＝原圖高度（寬 900），用來裁出商品照那一段 */
   images: {
+    kvWide: 'https://ctrunstorage.blob.core.windows.net/images/BannerImage/1920X500450.png',
+    kvSquare: 'https://ctrunstorage.blob.core.windows.net/images/BannerImage/600X600589.png',
     socks: 'https://ctrunstorage.blob.core.windows.net/filelink/PopupPic/0373.png',
     teamTee: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/5ff91201-af6a-4f9f-97b1-d37b297a75e1.jpg',
     medal: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/eee7ead4-b1d0-4633-b3a6-884dda5793c5.png'
   },
+  teamTeeH: 9942,
+
+  /* 報名物資（大會「報名物資」頁的商品圖） */
+  kit: [
+    { name: '高雄限定慢跑上衣', note: '短袖・上衣或背心 4 選 1', tag: '兩組都有', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/7101412c-2a72-434d-a97b-b3f3f6e674b1.jpg', h: 10775 },
+    { name: '高雄限定慢跑背心', note: '上衣或背心 4 選 1', tag: '兩組都有', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/597d9933-8b9d-48fc-8f9b-4b06b212e1ac.jpg', h: 8762 },
+    { name: '馬拉松紀念短褲', note: '', tag: '兩組都有', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/6e98ae4e-cd41-4056-81c6-ef4b44df147c.jpg', h: 11198 },
+    { name: '高雄限定運動浴巾', note: '', tag: '豪華組', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/6e4176d8-ab45-42eb-b6f6-a3a2686f031e.jpg', h: 5509 },
+    { name: '高雄限定運動帽', note: '2 選 1', tag: '豪華組', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/c81231a3-192b-4d27-998b-62bf51e63672.jpg', h: 6295 },
+    { name: '輕量慢跑收納外套', note: '3 選 1', tag: '豪華組', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/58da5184-645f-4a3e-bd1f-f47959829a1e.jpg', h: 10040 }
+  ],
+  /* 完賽禮（兩組都有，比賽當天憑號碼布在終點領） */
+  finish: [
+    { name: '高雄限定新版馬拉松斗篷', note: '', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/41724850-83a2-434c-b4b0-72a6914739e5.jpg', h: 8020 },
+    { name: '高雄限定旅行袋', note: '兩款隨機', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/c8c018c9-2bcc-489d-871a-e798d2d190f6.jpg', h: 7233 },
+    { name: '完賽獎牌', note: '另有完賽電子證書', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/eee7ead4-b1d0-4633-b3a6-884dda5793c5.png', square: true }
+  ],
+
+  /* 比賽路線（大會「活動路線」頁） */
+  routes: [
+    { dist: '21K', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/4fe4166a-8f39-471a-b256-e8df06ee7491.png',
+      path: ['時代大道起跑', '成功二路', '海邊路', '五福四路', '公園二路', '建國四路', '五福四路', '鼓山一路', '厚生路', '翠華路', '明誠四路', '馬卡道路', '華安街', '河西一路', '願景橋', '同盟三路', '中華四路', '時代大道終點'],
+      cutoff: '08:45 前要通過 15.8K（補給站 6）' },
+    { dist: '10K', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/5e0efb22-7812-415b-b0fc-233bb4b8dd71.png',
+      path: ['時代大道起跑', '成功二路', '海邊路', '五福四路', '自行車專用道', '中正四路', '河東路', '中華四路', '時代大道終點'] },
+    { dist: '4K', img: 'https://ctrunstorage.blob.core.windows.net/images/ArticlePic/52e5b3ef-e7b8-480f-88b7-18972f266c7d.png',
+      path: ['時代大道起跑', '成功二路', '新光路', '中華五路', '時代大道終點'] }
+  ],
+  routeUrl: 'https://www.ctrun.com.tw/Activity/?EventMain_ID=382&Article_ID=7580',
+
+  /* 團旗上的團名（全統「團隊名稱」） */
+  teamName: 'NID RUN CLUB',
 
   /* 當期班級（沿用順發港都團報的清單）。每期開班不同時，直接增刪這份清單即可。 */
   classes: [

@@ -104,6 +104,95 @@
       var src = C.images && C.images[a.getAttribute('data-img')];
       if (src) a.href = src; else a.removeAttribute('href');
     });
+    $$('[data-img-srcset]').forEach(function (el) {
+      var src = C.images && C.images[el.getAttribute('data-img-srcset')];
+      if (src) el.setAttribute('srcset', src); else el.remove();
+    });
+    $$('.js-team-name').forEach(function (el) { el.textContent = C.teamName || 'NID RUN CLUB'; });
+    $$('.js-route-url').forEach(function (a) { a.href = C.routeUrl || C.officialUrl; });
+    // 團體紀念衣：長海報只露出商品照那一段（容器 4:3）
+    var tee = $('.perk__img img');
+    if (tee && C.teamTeeH) tee.style.objectPosition = '50% ' + cropY(C.teamTeeH, 4 / 3) + '%';
+  }
+
+  /* 大會的商品圖是寬 900 的長海報：上面 195px 是標題，接著是商品照。
+     依容器比例算出 object-position，讓商品照剛好填滿 */
+  var CROP_TOP = 195;
+  function cropY(h, ratio) {
+    var visible = 900 / ratio;
+    return h > visible ? Math.max(0, Math.min(100, CROP_TOP / (h - visible) * 100)) : 50;
+  }
+
+  /* ---------- 報名物資、完賽禮圖庫 */
+  function galleryCard(it, tag) {
+    var pos = it.square ? '50% 42%' : '50% ' + cropY(it.h, 3 / 2) + '%';
+    var tagClass = tag === '豪華組' ? 'gtag gtag--deluxe' : 'gtag';
+    return '<li class="gcard">' +
+      '<a class="gcard__img" href="' + esc(it.img) + '" target="_blank" rel="noopener" aria-label="看大圖：' + esc(it.name) + '">' +
+      '<img src="' + esc(it.img) + '" alt="' + esc(it.name) + '（大會圖片）" loading="lazy" decoding="async" style="object-position:' + pos + '"></a>' +
+      '<div class="gcard__body">' + (tag ? '<span class="' + tagClass + '">' + esc(tag) + '</span>' : '') +
+      '<h4>' + esc(it.name) + '</h4>' + (it.note ? '<p>' + esc(it.note) + '</p>' : '') + '</div></li>';
+  }
+  function renderGalleries() {
+    var kit = $('#kitGallery'), fin = $('#finishGallery');
+    if (kit) kit.innerHTML = '<ul>' + (C.kit || []).map(function (it) { return galleryCard(it, it.tag); }).join('') + '</ul>';
+    if (fin) fin.innerHTML = '<ul>' + (C.finish || []).map(function (it) { return galleryCard(it, '完賽禮'); }).join('') + '</ul>';
+    $$('.gcard img').forEach(function (img) {
+      img.addEventListener('error', function () { var c = img.closest('.gcard'); if (c) c.classList.add('no-img'); });
+    });
+  }
+
+  /* ---------- 比賽路線（分頁） */
+  function renderRoutes() {
+    var tabs = $('#routeTabs'), panel = $('#routePanel');
+    if (!tabs || !panel || !C.routes) return;
+    tabs.innerHTML = C.routes.map(function (r, i) {
+      return '<button type="button" role="tab" id="rt-' + r.dist + '" aria-selected="' + (i === 0) + '" aria-controls="routePanel" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(r.dist) + '</button>';
+    }).join('');
+    function show(i) {
+      var r = C.routes[i], d = C.distances[r.dist] || {};
+      $$('#routeTabs [role="tab"]').forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+      panel.setAttribute('aria-labelledby', 'rt-' + r.dist);
+      panel.innerHTML =
+        '<a class="route__map" href="' + esc(r.img) + '" target="_blank" rel="noopener" aria-label="看大圖：' + esc(r.dist) + ' 路線圖">' +
+        '<img src="' + esc(r.img) + '" alt="' + esc(r.dist) + ' 路線圖（大會圖片）" loading="lazy" decoding="async" width="1600" height="1600"></a>' +
+        '<div class="route__info">' +
+        '<p class="route__dist">' + esc(r.dist) + '</p>' +
+        '<ul class="route__facts"><li><span>起跑</span><b>' + esc(d.start || '') + '</b></li><li><span>限時</span><b>' + esc(d.limit || '') + '</b></li><li><span>資格</span><b>' + esc(d.rule || '') + '</b></li></ul>' +
+        (r.cutoff ? '<p class="route__cutoff">關門：' + esc(r.cutoff) + '</p>' : '') +
+        '<p class="route__label">沿途路段</p>' +
+        '<ol class="route__path">' + r.path.map(function (x) { return '<li><span>' + esc(x) + '</span></li>'; }).join('') + '</ol>' +
+        '</div>';
+    }
+    $$('#routeTabs [role="tab"]').forEach(function (b, i) {
+      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('keydown', function (e) {
+        var dlt = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!dlt) return;
+        e.preventDefault();
+        var n = (i + dlt + C.routes.length) % C.routes.length;
+        show(n);
+        $$('#routeTabs [role="tab"]')[n].focus();
+      });
+    });
+    show(0);
+  }
+
+  /* ---------- 團報福利：捲到畫面時鎖頭打開（不顯示人數） */
+  function wireUnlock() {
+    var levels = $$('.level');
+    if (!levels.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof IntersectionObserver !== 'function') { levels.forEach(function (l) { l.classList.add('is-on'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = levels.indexOf(e.target);
+        setTimeout(function () { e.target.classList.add('is-on'); }, 250 + i * 450);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.45 });
+    levels.forEach(function (l) { io.observe(l); });
   }
 
   /* ---------- 收單狀態、倒數、團報連結按鈕 */
@@ -498,8 +587,6 @@
     area.hidden = false;
     area.scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('#btnAnother').addEventListener('click', resetForAnother);
-    // 人數馬上 +1（真正的數字等下次重新整理）
-    if (!res.preview && !TEST_MODE && typeof lastTotal === 'number') renderMeter(lastTotal + 1);
   }
 
   function resetForAnother() {
@@ -538,48 +625,12 @@
     fallback();
   }
 
-  /* ---------- 團報人數：30 人 1 頂帳篷、60 人 2 頂 */
-  var MARKS = (C.team && C.team.tentAt) || [30, 60];
-  var lastTotal = null;
-  function renderMeter(total) {
-    var known = typeof total === 'number' && total >= 0;
-    var n = known ? total : 0;
-    var max = MARKS[MARKS.length - 1];
-    var scale = max * 1.12;
-    $('#tmCount').textContent = known ? String(n) : '—';
-    $('#tmFill').style.width = (n >= max ? 100 : Math.min(100, (n / scale) * 100)) + '%';
-    $('#tmMarks').innerHTML = MARKS.map(function (m, i) {
-      return '<li class="' + (n >= m ? 'is-done' : '') + '" style="left:' + ((m / scale) * 100) + '%"><b>' + m + ' 人</b>' +
-        (i === 0 ? '帳篷 1 頂＋紀念衣' : '帳篷 2 頂') + '</li>';
-    }).join('');
-    var msg;
-    if (!known) msg = '滿 ' + MARKS[0] + ' 人解鎖團體帳篷和團體限定紀念衣！';
-    else if (n < MARKS[0]) msg = '再 ' + (MARKS[0] - n) + ' 人，就解鎖團體帳篷和每人一件團體限定紀念衣！';
-    else if (n < max) msg = '已滿 ' + MARKS[0] + ' 人！再 ' + (max - n) + ' 人就有第 2 頂帳篷。';
-    else msg = '2 頂帳篷全部解鎖！人再多也歡迎一起來。';
-    $('#tmMsg').textContent = msg;
-  }
-  function loadStats() {
-    renderMeter(null);
-    if (!C.endpoint || typeof fetch !== 'function') return;
-    fetch(C.endpoint + (C.endpoint.indexOf('?') > -1 ? '&' : '?') + 'action=stats')
-      .then(function (r) { return r.json(); })
-      .then(function (s) {
-        if (!(s && s.ok && typeof s.total === 'number')) return;
-        lastTotal = s.total;
-        renderMeter(s.total);
-        if (s.total > 0) {
-          var el = $('#statsText');
-          el.textContent = '目前已有 ' + s.total + ' 人回報匯款';
-          el.hidden = false;
-        }
-      })
-      .catch(function () { /* 只是顯示人數，失敗就不顯示 */ });
-  }
-
   /* ---------- 開始 */
   function init() {
     applyConfigText();
+    renderGalleries();
+    renderRoutes();
+    wireUnlock();
     renderFeeTable();
     renderFormOptions();
 
@@ -634,10 +685,8 @@
 
     refresh();
     renderPhase();
-    renderMeter(null);
     setInterval(renderPhase, 30000);
     setInterval(renderCountdown, 1000);
-    setTimeout(loadStats, Math.random() * 1200);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
