@@ -1,6 +1,6 @@
 # NID 團報｜2027 ZEPRO RUN 全國半程馬拉松 高雄場
 
-網站：https://nidrunclub.github.io/zepro2027/ （GitHub 帳號 NIDRUNCLUB，repo `zepro2027`，Pages 從 main / root）
+網站：https://nidrunclub.github.io/zeproKH2027/ （GitHub 帳號 NIDRUNCLUB，repo `zeproKH2027`，Pages 從 main / root）
 
 ## 這次的做法
 
@@ -43,4 +43,4 @@
 
 ## 測試
 
-網址加 `#test`（例：…/zepro2027/#test）：送出的資料標【測試】、編號 TEST-xxx，不算人數也不擋重複；勾已對帳一樣會寄信（主旨有【測試】）。
+網址加 `#test`（例：…/zeproKH2027/#test）：送出的資料標【測試】、編號 TEST-xxx，不算人數也不擋重複；勾已對帳一樣會寄信（主旨有【測試】）。
