@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=1215b">
+  <link rel="stylesheet" href="assets/css/style.css?v=1215e">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
@@ -28,6 +28,7 @@
       <a href="#gifts">好禮</a>
       <a href="#team">團報福利</a>
       <a href="#fees">費用</a>
+      <a href="#route">路線</a>
       <a href="#how">報名方式</a>
       <a class="top__cta" href="#report">匯款回報</a>
     </nav>
@@ -41,11 +42,16 @@
         <svg class="hero__route" viewBox="0 0 1200 220" preserveAspectRatio="none"><path d="M-20 170 C 180 120, 300 200, 470 150 S 760 60, 930 110 S 1140 170, 1230 90"/></svg>
       </div>
       <div class="wrap hero__inner">
+        <a class="hero__kv js-official" href="#" target="_blank" rel="noopener" aria-label="2027 ZEPRO RUN 高雄場官網">
+          <picture>
+            <source media="(max-width: 640px)" data-img-srcset="kvSquare" width="801" height="801">
+            <img data-img-src="kvWide" alt="2027 ZEPRO RUN 全國半程馬拉松 高雄場：4/11 時代大道 21K・10K・4K（大會主視覺）" width="2561" height="668" decoding="async" fetchpriority="high">
+          </picture>
+        </a>
         <p class="hero__tag">NID RUN CLUB 團報</p>
         <h1 class="hero__title">
-          <span class="hero__date">04.11</span>
-          <span class="hero__name">ZEPRO RUN</span>
-          <span class="hero__sub">2027 全國半程馬拉松・高雄場</span>
+          <span class="hero__name">ZEPRO RUN <em>高雄場</em></span>
+          <span class="hero__sub">2027 全國半程馬拉松・一起從時代大道出發</span>
         </h1>
         <ul class="chips" aria-label="比賽資訊">
           <li>2027/04/11（日）</li>
@@ -62,7 +68,6 @@
             <span class="countdown__cell"><b id="cdM">00</b><small>分</small></span>
             <span class="countdown__cell"><b id="cdS">00</b><small>秒</small></span>
           </div>
-          <p class="status__count" id="statsText" hidden></p>
         </div>
 
         <div class="hero__actions">
@@ -89,67 +94,82 @@
           </div>
         </article>
 
-        <div class="kit">
-          <article class="card kit__col">
-            <h3 class="kit__title">超值組 <small>報名就有</small></h3>
-            <ul class="ticks">
-              <li>高雄限定慢跑上衣或背心（4 選 1）</li>
-              <li>馬拉松紀念短褲</li>
-              <li>號碼布、計時晶片</li>
-            </ul>
-          </article>
-          <article class="card kit__col kit__col--deluxe">
-            <h3 class="kit__title">豪華組 <small>超值組全部＋</small></h3>
-            <ul class="ticks">
-              <li>高雄限定運動浴巾</li>
-              <li>高雄限定運動帽（2 選 1）</li>
-              <li>輕量慢跑收納外套（3 選 1）</li>
-            </ul>
-          </article>
-          <article class="card kit__finish" data-img-box>
-            <img data-img-src="medal" alt="完賽獎牌（大會圖片）" loading="lazy" decoding="async" width="1600" height="1600">
-            <div>
-              <h3 class="kit__title">完賽禮 <small>兩組都有</small></h3>
-              <p>高雄限定新版馬拉松斗篷、高雄限定旅行袋（兩款隨機）、完賽獎牌、完賽電子證書。比賽當天憑號碼布在終點領。</p>
-            </div>
-          </article>
+        <div class="gal-head">
+          <h3 class="gal-head__title">報名物資</h3>
+          <p class="gal-head__note"><b>超值組</b>：上衣或背心＋紀念短褲＋號碼布、晶片　<b>豪華組</b>：再加浴巾、帽子、收納外套</p>
         </div>
+        <div class="gallery" id="kitGallery"></div>
+
+        <div class="gal-head">
+          <h3 class="gal-head__title">完賽禮 <small>兩組都有・比賽當天憑號碼布在終點領</small></h3>
+        </div>
+        <div class="gallery gallery--3" id="finishGallery"></div>
+        <p class="gal-fine">圖片來自大會官網，點圖片可以看完整介紹。</p>
       </div>
     </section>
 
     <!-- 團報福利 -->
     <section class="sec sec--teal" id="team" aria-labelledby="teamTitle">
       <div class="wrap">
-        <h2 class="sec__title" id="teamTitle"><span class="sec__no">02</span>團報福利 <small>滿 30 人</small></h2>
-        <div class="perks">
+        <h2 class="sec__title" id="teamTitle"><span class="sec__no">02</span>團報福利 <small>揪越多人，解鎖越多</small></h2>
+
+        <ol class="unlock" id="unlock">
+          <li class="level">
+            <div class="level__head">
+              <span class="level__lock" aria-hidden="true"><svg viewBox="0 0 48 48"><rect class="lock__body" x="9" y="21" width="30" height="22" rx="5"/><path class="lock__shackle" d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle class="lock__hole" cx="24" cy="31" r="3"/></svg></span>
+              <p class="level__goal"><small>LEVEL 1</small>揪滿 <b>30</b> 人</p>
+              <span class="level__badge">UNLOCK</span>
+            </div>
+            <ul class="rewards">
+              <li><span class="rewards__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 22 24 9l20 13z"/><path d="M6 22v18M42 22v18"/><path d="M4 22h40"/><path d="M14 22v4M24 22v4M34 22v4"/></svg></span><span><b>團體專屬帳篷 1 頂</b><small>比賽當天 NID 專屬休息區</small></span></li>
+              <li><span class="rewards__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 44V5"/><path d="M10 7h28l-6 8 6 8H10"/></svg></span><span><b>專屬團旗 150×60 cm</b><small>印上團名，掛在帳篷，結束帶回家</small></span></li>
+              <li><span class="rewards__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 6 6 12l4 9 5-2v23h18V19l5 2 4-9-11-6c-1 4-4 6-7 6s-6-2-7-6z"/></svg></span><span><b>團體限定紀念衣</b><small>每人加贈一件</small></span></li>
+            </ul>
+          </li>
+          <li class="level level--2">
+            <div class="level__head">
+              <span class="level__lock" aria-hidden="true"><svg viewBox="0 0 48 48"><rect class="lock__body" x="9" y="21" width="30" height="22" rx="5"/><path class="lock__shackle" d="M15 21v-6a9 9 0 0 1 18 0v6"/><circle class="lock__hole" cx="24" cy="31" r="3"/></svg></span>
+              <p class="level__goal"><small>LEVEL 2</small>揪滿 <b>60</b> 人</p>
+              <span class="level__badge">UNLOCK</span>
+            </div>
+            <ul class="rewards">
+              <li><span class="rewards__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 22 24 9l20 13z"/><path d="M6 22v18M42 22v18"/><path d="M4 22h40"/><path d="M14 22v4M24 22v4M34 22v4"/></svg></span><span><b>第 2 頂帳篷</b><small>帳篷最多 2 頂，休息區更大</small></span></li>
+              <li><span class="rewards__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-20"/></svg></span><span><b>LEVEL 1 福利照拿</b><small>團旗、團體限定紀念衣都有</small></span></li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="perks2">
+          <article class="card scene">
+            <svg class="scene__art" viewBox="0 0 360 220" role="img" aria-labelledby="sceneTitle">
+              <title id="sceneTitle">NID RUN CLUB 團體帳篷和團旗示意圖</title>
+              <g class="scene__spark"><path d="M64 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M196 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M226 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+              <path class="scene__ground" d="M8 204h344"/>
+              <path class="scene__roof" d="M34 104 122 58l88 46z"/>
+              <path class="scene__roofline" d="M122 58v46M78 81l-8 23M166 81l8 23"/>
+              <rect class="scene__valance" x="34" y="104" width="176" height="20"/>
+              <text class="scene__valtext" x="122" y="118" text-anchor="middle">NID RUN CLUB</text>
+              <path class="scene__legs" d="M40 124v80M204 124v80"/>
+              <path class="scene__pole" d="M262 204V30"/>
+              <circle class="scene__knob" cx="262" cy="28" r="4"/>
+              <g class="scene__flag">
+                <rect x="264" y="34" width="90" height="36" rx="2"/>
+                <text class="scene__flagtext js-team-name" x="309" y="57" text-anchor="middle" textLength="76" lengthAdjust="spacingAndGlyphs">NID RUN CLUB</text>
+              </g>
+            </svg>
+            <div class="scene__body">
+              <h3>團體帳篷＋專屬團旗</h3>
+              <p>團旗 150×60 cm，印上團名「<b class="js-team-name">NID RUN CLUB</b>」，比賽當天直接掛在我們的帳篷。</p>
+              <p class="muted">帳篷全場只有 20 頂，依繳費完成先後安排；有帳篷的團體才有團旗（示意圖）。</p>
+            </div>
+          </article>
           <article class="card perk perk--tee" data-img-box>
             <div class="perk__img"><img data-img-src="teamTee" alt="團體限定紀念衣（大會圖片）" loading="lazy" decoding="async"></div>
             <div class="perk__body">
               <h3>團體限定紀念衣</h3>
-              <p>每人加贈一件。尺寸跟你在官網選的上衣／背心一樣，收到後不能換。</p>
+              <p>滿 30 人每人加贈一件。尺寸跟你在官網選的上衣／背心一樣，收到後不能換。</p>
             </div>
           </article>
-          <article class="card perk">
-            <span class="perk__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 41 24 12l19 29"/><path d="M3 41h42"/><path d="M24 25l-5.5 16"/><path d="M24 25l5.5 16"/><path d="M24 12V4l8 3.5-8 3.5"/></svg></span>
-            <div class="perk__body">
-              <h3>團體專屬帳篷</h3>
-              <p><b>30 人 1 頂、60 人 2 頂</b>（最多 2 頂）。全場只有 20 頂，依繳費完成先後安排。</p>
-            </div>
-          </article>
-          <article class="card perk">
-            <span class="perk__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 44V5"/><path d="M10 7h28l-6 8 6 8H10"/></svg></span>
-            <div class="perk__body">
-              <h3>專屬團旗 150×60 cm</h3>
-              <p>有帳篷的團體才有，比賽當天掛在帳篷上，結束可以帶回家。</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="meter" id="teamMeter">
-          <p class="meter__head"><span>NID 團報人數</span><b id="tmCount">—</b><span>人</span></p>
-          <div class="meter__track"><span class="meter__fill" id="tmFill"></span></div>
-          <ol class="meter__marks" id="tmMarks"></ol>
-          <p class="meter__msg" id="tmMsg">滿 30 人解鎖團體帳篷！</p>
         </div>
       </div>
     </section>
@@ -178,10 +198,20 @@
       </div>
     </section>
 
+    <!-- 比賽路線 -->
+    <section class="sec sec--deep" id="route" aria-labelledby="routeTitle">
+      <div class="wrap">
+        <h2 class="sec__title" id="routeTitle"><span class="sec__no">04</span>比賽路線 <small>港灣曙光、時代大道起跑</small></h2>
+        <div class="tabs" role="tablist" aria-label="選擇組別" id="routeTabs"></div>
+        <div class="route" id="routePanel"></div>
+        <p class="gal-fine">路線以大會公告為準：<a class="js-route-url" href="#" target="_blank" rel="noopener">大會活動路線頁</a></p>
+      </div>
+    </section>
+
     <!-- 報名方式 -->
     <section class="sec sec--teal" id="how" aria-labelledby="howTitle">
       <div class="wrap">
-        <h2 class="sec__title" id="howTitle"><span class="sec__no">04</span>報名方式 <small><span class="js-deadline">12/18（五）23:59</span> 前完成</small></h2>
+        <h2 class="sec__title" id="howTitle"><span class="sec__no">05</span>報名方式 <small><span class="js-deadline">12/18（五）23:59</span> 前完成</small></h2>
         <ol class="steps">
           <li class="card step">
             <span class="step__no">1</span>
@@ -225,7 +255,7 @@
     <!-- 匯款回報 -->
     <section class="sec" id="report" aria-labelledby="reportTitle">
       <div class="wrap wrap--narrow">
-        <h2 class="sec__title" id="reportTitle"><span class="sec__no">05</span>匯款回報</h2>
+        <h2 class="sec__title" id="reportTitle"><span class="sec__no">06</span>匯款回報</h2>
 
         <div class="card gate" id="gate" hidden>
           <h3 id="gateTitle">匯款回報</h3>
@@ -367,7 +397,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js?v=1215c"></script>
-  <script src="assets/js/app.js?v=1215c"></script>
+  <script src="assets/js/config.js?v=1215e"></script>
+  <script src="assets/js/app.js?v=1215e"></script>
 </body>
 </html>
