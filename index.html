@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=1215e">
+  <link rel="stylesheet" href="assets/css/style.css?v=1215f">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
@@ -60,7 +60,7 @@
         </ul>
 
         <div class="status">
-          <p class="status__line"><span class="phase" id="phaseText" data-phase="open">收單中</span>NID 收單 <b class="js-period">12/15（二）15:00 – 12/18（五）23:59</b></p>
+          <p class="status__line"><span class="phase" id="phaseText" data-phase="open">收單中</span>NID 收單 <b class="js-period">12/15（二）16:30 – 12/18（五）23:59</b></p>
           <div class="countdown" id="countdown" hidden>
             <span class="countdown__label" id="cdLabel">距離截止</span>
             <span class="countdown__cell"><b id="cdD">0</b><small>天</small></span>
@@ -326,10 +326,10 @@
               <label class="choice"><input type="radio" name="addon" value="yes"><span><b>有加購</b></span></label>
             </div>
             <p class="field__err" data-err="addon"></p>
-            <div class="field field--sub" data-field="addonAmount" id="rowAddon" hidden>
-              <label for="f-addon">加價購金額（NT$）</label>
-              <input id="f-addon" type="text" inputmode="numeric" maxlength="5" placeholder="看官網報名清單的「加價購」">
-              <p class="field__err" data-err="addonAmount"></p>
+            <div class="field field--sub" data-field="addonItems" id="rowAddon" hidden>
+              <p class="addons__hint">勾選你在官網加購的品項，有買 2 個以上就改右邊的數量</p>
+              <div class="addons" id="addonItems"></div>
+              <p class="field__err" data-err="addonItems"></p>
             </div>
           </fieldset>
 
@@ -353,7 +353,7 @@
 
           <div class="field" data-field="note">
             <label for="f-note">備註 <small>選填</small></label>
-            <textarea id="f-note" rows="2" maxlength="200" placeholder="例如：跟家人分開匯款、加購了什麼"></textarea>
+            <textarea id="f-note" rows="2" maxlength="200" placeholder="例如：跟家人分開匯款"></textarea>
           </div>
 
           <div class="field" data-field="confirmLink">
@@ -397,7 +397,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js?v=1215e"></script>
-  <script src="assets/js/app.js?v=1215e"></script>
+  <script src="assets/js/config.js?v=1215f"></script>
+  <script src="assets/js/app.js?v=1215f"></script>
 </body>
 </html>
