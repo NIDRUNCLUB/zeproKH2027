@@ -71,6 +71,7 @@
   function applyConfigText() {
     var early = C.earlyBird && C.earlyBird.until ? dayLabel(C.earlyBird.until) : '';
     var text = {
+      '.js-period': (OPEN_AT ? fmtTW(OPEN_AT) + ' – ' : '即日起 – ') + (CLOSE_AT ? fmtTW(CLOSE_AT) : '待公告'),
       '.js-deadline': CLOSE_AT ? fmtTW(CLOSE_AT) : '待公告',
       '.js-deadline-short': CLOSE_AT ? fmtMD(CLOSE_AT) : '',
       '.js-early': early,
@@ -119,7 +120,7 @@
 
     $$('.js-team-link').forEach(function (a) {
       if (!a.hasAttribute('data-label')) a.setAttribute('data-label', a.textContent);
-      var ok = linkReady() && ph !== 'closed';
+      var ok = linkReady() && ph === 'open';
       if (ok) {
         a.href = C.teamLink;
         a.removeAttribute('aria-disabled');
@@ -129,7 +130,7 @@
         a.removeAttribute('href');
         a.setAttribute('aria-disabled', 'true');
         a.setAttribute('tabindex', '-1');
-        a.textContent = ph === 'closed' ? 'NID 團報已截止' : '團報連結即將開放';
+        a.textContent = ph === 'closed' ? 'NID 團報已截止' : ph === 'before' ? fmtTW(OPEN_AT) + ' 開放' : '團報連結即將開放';
       }
     });
 
@@ -626,7 +627,8 @@
       var a = e.target.closest('.js-team-link');
       if (a && a.getAttribute('aria-disabled') === 'true') {
         e.preventDefault();
-        toast(phaseNow() === 'closed' ? 'NID 團報已截止' : '團報連結即將開放，請稍後再來');
+        var ph = phaseNow();
+        toast(ph === 'closed' ? 'NID 團報已截止' : ph === 'before' ? 'NID 團報 ' + fmtTW(OPEN_AT) + ' 開放，請稍後再來' : '團報連結即將開放，請稍後再來');
       }
     });
 

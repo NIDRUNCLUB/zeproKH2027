@@ -10,10 +10,10 @@ window.RACE_CONFIG = {
    * 留空 = 預覽模式：可以完整操作，但匯款回報不會送出。 */
   endpoint: 'https://script.google.com/macros/s/AKfycby7fFRnFZdp8qCe7m_DzynBEjhaf7xntFy4rf8v1BtutIyk7vU_BDGcEVg3MeIZfx9K/exec',
 
-  /* NID 收單時間（台灣時間）。截止時間一到，匯款回報自動關閉。
-   * apps-script/Code.gs 的 DEADLINE 要設成一樣。
+  /* NID 收單時間（台灣時間）。開放前按鈕和匯款回報會鎖住，截止時間一到自動關閉。
+   * apps-script/Code.gs 的 OPEN_AT / DEADLINE 要設成一樣。
    * 測試：網址後面加 #test（例：…/zeproKH2027/#test），送出的資料會標成【測試】。 */
-  openAt: '',
+  openAt: '2026-12-15T15:00:00+08:00',
   deadline: '2026-12-18T23:59:59+08:00',
 
   /* 全統運動報名網的 NID 團報連結（團隊聯絡人建立團隊後拿到的網址）。
