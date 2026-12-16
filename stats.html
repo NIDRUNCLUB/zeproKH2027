@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>團報人數｜NID × ZEPRO RUN 高雄場</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <style>
+    :root {
+      --navy: #0b2a47; --deep: #071c31; --teal: #1a9fa2; --track: #d4eeee; --aqua: #e3f6f5;
+      --yellow: #fee100; --ink: #0d1b2a; --muted: #5b6a78; --line: #e1e8ee; --bg: #eef3f6; --red: #c23a3a;
+      --sans: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    .top { background: var(--navy); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 2; box-shadow: 0 4px 16px rgba(2, 16, 32, .2); }
+    .top__in { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+    .top img { height: 26px; width: auto; display: block; }
+    .top h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: .02em; }
+    .top h1 small { display: block; font-size: 12px; font-weight: 600; color: #9fc3d6; letter-spacing: 0; }
+    .tag { margin-left: auto; flex: none; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--yellow); color: var(--ink); }
+    main { max-width: 960px; margin: 0 auto; padding: 16px 16px 40px; display: grid; gap: 14px; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; color: var(--muted); }
+    .bar b { color: var(--ink); }
+    .phase { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--aqua); color: #0b6f72; }
+    .phase--closed { background: #fde8e8; color: var(--red); }
+    .phase--before { background: #fff6c2; color: #6b5800; }
+    .btn { margin-left: auto; font: inherit; font-size: 14px; font-weight: 700; color: var(--navy); background: #fff; border: 1.5px solid #c9d4de; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .btn:hover { border-color: var(--teal); }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 2px 10px rgba(11, 42, 71, .06); }
+    .card h2 { margin: 0 0 12px; font-size: 16px; font-weight: 800; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .card h2 small { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; align-items: center; }
+    .hero__label { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .hero__num { margin: 2px 0 0; font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -.01em; }
+    .hero__num span { font-size: 20px; font-weight: 700; margin-left: 4px; }
+    .hero__sub { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+    .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .kpi p { margin: 0; font-size: 13px; color: var(--muted); }
+    .kpi b { display: block; font-size: 26px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+    .meter { margin-top: 4px; }
+    .meter__track { position: relative; height: 14px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .meter__fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--teal); transition: width .6s ease; }
+    .meter__ticks { position: relative; height: 34px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .meter__ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+    .meter__ticks span::before { content: ''; display: block; width: 2px; height: 8px; margin: 0 auto 2px; background: #9fb1c1; }
+    .meter__ticks span:first-child { transform: none; text-align: left; }
+    .meter__ticks span:first-child::before { margin-left: 0; }
+    .meter__ticks span:last-child { transform: translateX(-100%); text-align: right; }
+    .meter__ticks span:last-child::before { margin-right: 0; }
+    .meter__msg { margin: 6px 0 0; font-weight: 700; }
+    .fine { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+    .grp { margin-top: 14px; }
+    .grp:first-of-type { margin-top: 0; }
+    .grp__head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 6px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--muted); }
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(70px, 34%) 40px; gap: 10px; align-items: center; padding: 8px 2px; border-bottom: 1px solid #f0f3f6; }
+    .row:last-child { border-bottom: 0; }
+    .row__name { min-width: 0; }
+    .row__name b { display: block; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+    .row__name small { display: block; font-size: 12px; color: var(--muted); }
+    .row__bar { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .row__bar i { display: block; height: 100%; border-radius: 999px; background: var(--teal); }
+    .row__n { text-align: right; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #f0f3f6; text-align: right; font-variant-numeric: tabular-nums; }
+    th { font-size: 13px; color: var(--muted); font-weight: 700; }
+    th:first-child, td:first-child { text-align: left; }
+    tfoot td { font-weight: 800; border-bottom: 0; border-top: 2px solid var(--line); }
+    td small { color: var(--muted); font-size: 12px; margin-left: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .chips li { padding: 6px 12px; border-radius: 999px; background: var(--aqua); font-size: 14px; }
+    .chips b { font-weight: 800; margin-left: 4px; }
+    .empty { margin: 0; color: var(--muted); font-size: 14px; }
+    .err { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fde8e8; color: var(--red); font-weight: 700; font-size: 14px; }
+    .foot { font-size: 12px; color: var(--muted); text-align: center; margin: 4px 0 0; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (max-width: 720px) {
+      .hero, .two { grid-template-columns: 1fr; }
+      .hero__num { font-size: 56px; }
+      .row { grid-template-columns: minmax(0, 1fr) 30% 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .meter__fill { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top__in">
+      <img src="assets/img/nidrc-logo.png" alt="NID RUN CLUB">
+      <h1>團報人數<small>2027 ZEPRO RUN 全國半程馬拉松・高雄場</small></h1>
+      <span class="tag">行政用</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="bar">
+      <span class="phase" id="phase">讀取中</span>
+      <span>NID 收單 <b id="period">—</b></span>
+      <span>更新 <b id="updated">—</b>・每分鐘自動更新</span>
+      <button class="btn" type="button" id="refresh">重新整理</button>
+    </div>
+    <p class="err" id="err" hidden></p>
+
+    <section class="card hero" aria-labelledby="totalLabel">
+      <div>
+        <p class="hero__label" id="totalLabel">總報名人數</p>
+        <p class="hero__num"><b id="total">—</b><span>人</span></p>
+        <p class="hero__sub" id="lastSubmit">以 NID 匯款回報計算，不含【測試】</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><p>已對帳</p><b id="kConfirmed">—</b></div>
+        <div class="kpi"><p>待對帳</p><b id="kPending">—</b></div>
+        <div class="kpi"><p>對帳完成信已寄</p><b id="kMailed">—</b></div>
+        <div class="kpi"><p>有官網加購</p><b id="kAddon">—</b></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tentTitle">
+      <h2 id="tentTitle">團報福利進度 <small>揪滿 30 人帳篷＋團旗＋紀念衣，60 人第 2 頂帳篷</small></h2>
+      <div class="meter">
+        <div class="meter__track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="meter" aria-label="團報人數，目標 60 人"><div class="meter__fill" id="meterFill" style="width:0"></div></div>
+        <div class="meter__ticks" aria-hidden="true"><span style="left:0">0</span><span style="left:50%">30 人<br>LEVEL 1</span><span style="left:100%">60 人<br>LEVEL 2</span></div>
+      </div>
+      <p class="meter__msg" id="meterMsg">—</p>
+      <p class="fine">這裡用 NID 匯款回報人數估算；帳篷、團旗實際看全統官網的團隊人數。</p>
+    </section>
+
+    <section class="card" aria-labelledby="classTitle">
+      <h2 id="classTitle">各班人數 <small>小孩、朋友算在家長或朋友的班</small></h2>
+      <div id="classes"><p class="empty">讀取中…</p></div>
+    </section>
+
+    <div class="two">
+      <section class="card" aria-labelledby="catTitle">
+        <h2 id="catTitle">組別</h2>
+        <table>
+          <thead><tr><th scope="col">距離</th><th scope="col">超值組</th><th scope="col">豪華組</th><th scope="col">合計</th></tr></thead>
+          <tbody id="catBody"></tbody>
+          <tfoot><tr><td>合計</td><td id="catV">—</td><td id="catD">—</td><td id="catAll">—</td></tr></tfoot>
+        </table>
+      </section>
+      <section class="card" aria-labelledby="whoTitle">
+        <h2 id="whoTitle">身分</h2>
+        <ul class="chips" id="who"></ul>
+        <h2 style="margin-top:16px">官網加購 <small>件數</small></h2>
+        <ul class="chips" id="addons"></ul>
+        <h2 style="margin-top:16px">每天新增</h2>
+        <ul class="chips" id="days"></ul>
+      </section>
+    </div>
+
+    <p class="foot">這頁只顯示人數，沒有姓名、電話。名單請看試算表「團報/團購繳費記錄」的「ZEPRO高雄團報」分頁。</p>
+  </main>
+
+  <script src="assets/js/config.js?v=1215f"></script>
+  <script>
+  (function () {
+    'use strict';
+    var C = window.RACE_CONFIG || {};
+    var $ = function (s) { return document.querySelector(s); };
+    var W = ['日', '一', '二', '三', '四', '五', '六'];
+    function tw(d) { return new Date(d.getTime() + 8 * 3600e3); }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function fmt(d) { var t = tw(d); return (t.getUTCMonth() + 1) + '/' + t.getUTCDate() + '（' + W[t.getUTCDay()] + '）' + pad(t.getUTCHours()) + ':' + pad(t.getUTCMinutes()); }
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function n(x) { return Number(x || 0).toLocaleString('en-US'); }
+
+    var OPEN = C.openAt ? new Date(C.openAt) : null;
+    var CLOSE = C.deadline ? new Date(C.deadline) : null;
+    function renderPhase() {
+      var now = Date.now(), el = $('#phase');
+      var ph = CLOSE && now > CLOSE.getTime() ? 'closed' : OPEN && now < OPEN.getTime() ? 'before' : 'open';
+      el.textContent = ph === 'closed' ? '已截止' : ph === 'before' ? '還沒開放' : '收單中';
+      el.className = 'phase' + (ph === 'open' ? '' : ' phase--' + ph);
+      $('#period').textContent = (OPEN ? fmt(OPEN) : '即日起') + ' – ' + (CLOSE ? fmt(CLOSE) : '待公告');
+    }
+
+    /* 班級 → 地點分組（照 config.js 的班級清單順序） */
+    var groupOf = {}, orderOf = {}, groups = [];
+    (C.classes || []).forEach(function (g, gi) {
+      groups.push(g.group);
+      g.items.forEach(function (c, ci) { groupOf[c] = g.group; orderOf[c] = gi * 100 + ci; });
+    });
+
+    var MEMBER = { student: '當期學員', child: '學員的小孩', guest: '非當期學員（朋友）' };
+    var SHORT = { student: '學員', child: '小孩', guest: '朋友' };
+
+    function render(s) {
+      var total = s.total || 0;
+      $('#total').textContent = n(total);
+      $('#kConfirmed').textContent = n(s.confirmed);
+      $('#kPending').textContent = n(s.pending);
+      $('#kMailed').textContent = n(s.mailed);
+      $('#kAddon').textContent = n(s.addonPeople);
+      $('#lastSubmit').textContent = s.lastSubmit ? '最近一筆：' + s.lastSubmit.slice(5) + '・以 NID 匯款回報計算，不含【測試】' : '還沒有人回報匯款・不含【測試】';
+
+      // 團報福利進度
+      var pct = Math.min(100, total / 60 * 100);
+      $('#meterFill').style.width = pct + '%';
+      $('#meter').setAttribute('aria-valuenow', String(Math.min(total, 60)));
+      $('#meterMsg').textContent = total >= 60 ? '已解鎖 LEVEL 2：2 頂帳篷' :
+        total >= 30 ? '已解鎖 LEVEL 1，再 ' + (60 - total) + ' 人解鎖第 2 頂帳篷' :
+        '再 ' + (30 - total) + ' 人解鎖 LEVEL 1（帳篷＋團旗＋紀念衣）';
+
+      // 各班人數
+      var by = s.byClass || {};
+      var names = Object.keys(by);
+      if (!names.length) {
+        $('#classes').innerHTML = '<p class="empty">還沒有人回報匯款。</p>';
+      } else {
+        var max = Math.max.apply(null, names.map(function (k) { return by[k].total; }));
+        var buckets = {};
+        names.forEach(function (k) { var g = groupOf[k] || '其他'; (buckets[g] = buckets[g] || []).push(k); });
+        var order = groups.concat(['其他']).filter(function (g) { return buckets[g]; });
+        $('#classes').innerHTML = order.map(function (g) {
+          var list = buckets[g].sort(function (a, b) { return by[b].total - by[a].total || (orderOf[a] || 9999) - (orderOf[b] || 9999); });
+          var sub = list.reduce(function (t, k) { return t + by[k].total; }, 0);
+          return '<div class="grp"><div class="grp__head"><span>' + esc(g) + '</span><span>' + n(sub) + ' 人</span></div><ul class="rows">' +
+            list.map(function (k) {
+              var r = by[k];
+              var parts = ['student', 'child', 'guest'].filter(function (m) { return r[m]; }).map(function (m) { return SHORT[m] + ' ' + r[m]; });
+              parts.push('已對帳 ' + (r.confirmed || 0));
+              return '<li class="row"><span class="row__name"><b>' + esc(k) + '</b><small>' + esc(parts.join('・')) + '</small></span>' +
+                '<span class="row__bar" aria-hidden="true"><i style="width:' + (r.total / max * 100).toFixed(1) + '%"></i></span>' +
+                '<span class="row__n">' + n(r.total) + '<span class="sr"> 人</span></span></li>';
+            }).join('') + '</ul></div>';
+        }).join('');
+      }
+
+      // 組別
+      var cat = s.byCategory || {}, sumV = 0, sumD = 0;
+      $('#catBody').innerHTML = ['21K', '10K', '4K'].map(function (d) {
+        var v = (cat[d + '-V'] || {}).total || 0, dd = (cat[d + '-D'] || {}).total || 0;
+        sumV += v; sumD += dd;
+        return '<tr><td>' + d + '</td><td>' + n(v) + '</td><td>' + n(dd) + '</td><td><b>' + n(v + dd) + '</b></td></tr>';
+      }).join('');
+      $('#catV').textContent = n(sumV); $('#catD').textContent = n(sumD); $('#catAll').textContent = n(sumV + sumD);
+
+      // 身分、加購、每天
+      var m = s.byMember || {};
+      $('#who').innerHTML = ['student', 'child', 'guest'].map(function (k) { return '<li>' + MEMBER[k] + '<b>' + n(m[k]) + '</b></li>'; }).join('');
+      var items = s.addonItems || {}, ik = Object.keys(items).sort(function (a, b) { return items[b] - items[a]; });
+      $('#addons').innerHTML = ik.length ? ik.map(function (k) { return '<li>' + esc(k) + '<b>' + n(items[k]) + '</b></li>'; }).join('') : '<li>還沒有</li>';
+      var days = s.byDay || {}, dk = Object.keys(days).sort();
+      $('#days').innerHTML = dk.length ? dk.map(function (k) { return '<li>' + esc(k.slice(5)) + '<b>' + n(days[k]) + '</b></li>'; }).join('') : '<li>還沒有</li>';
+    }
+
+    var busy = false;
+    function load() {
+      if (busy) return;
+      busy = true;
+      $('#refresh').disabled = true;
+      renderPhase();
+      if (!C.endpoint) { showErr('網站還沒設定收件網址。'); done(); return; }
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+      fetch(C.endpoint + '?action=stats&t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (s) {
+          if (!s || !s.ok || typeof s.total !== 'number') throw new Error('bad');
+          render(s);
+          $('#err').hidden = true;
+          var t = tw(new Date());
+          $('#updated').textContent = pad(t.getUTCHours()) + ':' + pad(t.getUTCMinutes()) + ':' + pad(t.getUTCSeconds());
+        })
+        .catch(function () { showErr('讀不到最新人數，等一下會自動再試；也可以按「重新整理」。'); })
+        .then(function () { clearTimeout(timer); done(); });
+    }
+    function done() { busy = false; $('#refresh').disabled = false; }
+    function showErr(t) { var e = $('#err'); e.textContent = t; e.hidden = false; }
+
+    $('#refresh').addEventListener('click', load);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+    setInterval(function () { if (!document.hidden) load(); }, 60000);
+    load();
+  })();
+  </script>
+</body>
+</html>

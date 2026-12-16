@@ -18,6 +18,7 @@
 | `assets/js/config.js` | **要改的東西都在這**：收件網址、截止時間、團報連結、價格、運費、匯款帳號、班級 |
 | `assets/js/app.js` | 畫面與匯款回報邏輯（不用改） |
 | `assets/css/style.css` | 樣式 |
+| `stats.html` | 行政人員看人數的頁面：網址後面加 `stats`（…/zeproKH2027/stats），只有人數、沒有姓名電話 |
 | `apps-script/Code.gs` | 收件程式（admin@nidrc.com 的 Apps Script；不放到 GitHub） |
 
 改 CSS/JS 時，`index.html` 裡的 `?v=1215` 一起改，避免手機讀到舊檔。
@@ -40,6 +41,16 @@
 - `previewConfirmEmail`：寄一封範例信給自己看版面。
 - `deleteTestRows`：刪掉【測試】資料。
 - `stopAutoMail`：停止自動寄信（2027/04/30 後也會自己停）。
+
+## 行政人員看人數
+
+https://nidrunclub.github.io/zeproKH2027/stats （網站網址後面加 `stats`）
+
+- 總報名人數、已對帳／待對帳、對帳完成信已寄、有官網加購。
+- 各班人數（照 config.js 的班級分組；小孩、朋友算在家長或朋友的班）、組別、身分、加購件數、每天新增。
+- 團報福利進度（30 人 LEVEL 1、60 人 LEVEL 2），用 NID 匯款回報人數估算。
+- 資料來自收件程式 `?action=stats`（30 秒快取，有人送出就更新），頁面每分鐘自動更新。不含【測試】。
+- 頁面沒有密碼，所以只放人數；名單請看試算表。
 
 ## 測試
 
