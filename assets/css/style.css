@@ -45,6 +45,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--yellow); color: var(--ink); padding: 8px 14px; border-radius: 8px; z-index: 99; font-weight: 700; }
 .skip:focus { left: 8px; }
 .testbar { position: sticky; top: 0; z-index: 60; background: #ffb020; color: #1b1300; text-align: center; font-weight: 700; font-size: 14px; padding: 6px 12px; }
+.latebar { background: var(--yellow); color: var(--ink); }
+.form__late { margin: 0 0 16px; padding: 10px 12px; border-radius: 10px; background: #fff6bf; border: 1px solid #f0d000; color: #1b1300; font-size: 14px; line-height: 1.6; }
 
 /* ---------- top bar */
 .top {
@@ -55,7 +57,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
-.testbar:not([hidden]) + .top { top: 33px; }
+.testbar:not([hidden]) ~ .top { top: 33px; }
 .top__logo img { height: 30px; width: auto; }
 .top__nav { display: flex; align-items: center; gap: 4px; }
 .top__nav a { text-decoration: none; font-size: 14px; font-weight: 700; padding: 7px 10px; border-radius: 999px; color: #d6e6ef; }
