@@ -16,11 +16,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=1215f">
+  <link rel="stylesheet" href="assets/css/style.css?v=1218a">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
   <div class="testbar" id="testBar" hidden>測試模式：送出的匯款回報會標成【測試】，正式開放前會刪掉</div>
+  <div class="testbar latebar" id="lateBar" hidden>補填專用連結・<span class="js-late-deadline"></span> 截止</div>
 
   <header class="top">
     <a class="top__logo" href="#top" aria-label="NID RUN CLUB 回到頂端"><img src="assets/img/nidrc-logo.png" alt="NID RUN CLUB" width="129" height="30"></a>
@@ -264,6 +265,7 @@
 
         <form class="card form" id="reportForm" novalidate>
           <p class="form__intro">先在官網填好資料、匯完款，再填這張表。每個人填一張（家人分開填）。</p>
+          <p class="form__late" id="lateNote" hidden><b>補填專用連結</b>：給已經在全統團報、還沒填匯款回報的團員，<span class="js-late-deadline"></span> 截止。姓名、手機請跟全統填的一樣，不在補填名單上的資料會被擋下。</p>
 
           <fieldset class="field" data-field="member">
             <legend>報名身分 <i>必填</i></legend>
@@ -397,7 +399,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/config.js?v=1215f"></script>
-  <script src="assets/js/app.js?v=1215f"></script>
+  <script src="assets/js/config.js?v=1218a"></script>
+  <script src="assets/js/app.js?v=1218a"></script>
 </body>
 </html>
