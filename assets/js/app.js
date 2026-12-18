@@ -38,11 +38,19 @@
 
   /* ---------- 時間（一律用台灣時間顯示） */
   var OPEN_AT = C.openAt ? new Date(C.openAt) : null;
-  var CLOSE_AT = C.deadline ? new Date(C.deadline) : null;
   var TEST_MODE = /(^|[#&])test(&|$)/.test(location.hash);
+  // 補填連結（網址加 #late）：截止時間改用 lateDeadline；只收試算表「ZEPRO補填名單」上的人（收件程式檢查）
+  var LATE_MODE = !!C.lateDeadline && /(^|[#&])late(&|$)/.test(location.hash);
+  var CLOSE_AT = LATE_MODE ? new Date(C.lateDeadline) : C.deadline ? new Date(C.deadline) : null;
   window.addEventListener('hashchange', function () {
-    // 在已經打開的頁面後面加 #test，瀏覽器不會重新載入；這裡自動重新整理，讓測試模式生效
-    if (!TEST_MODE && /(^|[#&])test(&|$)/.test(location.hash)) location.reload();
+    var t = /(^|[#&])test(&|$)/.test(location.hash), l = !!C.lateDeadline && /(^|[#&])late(&|$)/.test(location.hash);
+    // 在已經打開的頁面後面加 #test／#late，瀏覽器不會重新載入；這裡自動重新整理，讓模式生效
+    if ((t && !TEST_MODE) || (l && !LATE_MODE)) { location.reload(); return; }
+    // 測試／補填模式下點了頁面裡的連結（#fees 這種），網址會掉 #test／#late：放回去，重新整理也還是同一個模式
+    if ((TEST_MODE && !t) || (LATE_MODE && !l)) {
+      var flags = [LATE_MODE ? 'late' : '', TEST_MODE ? 'test' : ''].filter(Boolean).join('&');
+      try { history.replaceState(null, '', location.pathname + location.search + '#' + flags); } catch (e) { /* 舊瀏覽器 */ }
+    }
   });
   function twDate(d) { return new Date(d.getTime() + 8 * 3600 * 1000); }
   function twParts(d) {
@@ -74,6 +82,7 @@
       '.js-period': (OPEN_AT ? fmtTW(OPEN_AT) + ' – ' : '即日起 – ') + (CLOSE_AT ? fmtTW(CLOSE_AT) : '待公告'),
       '.js-deadline': CLOSE_AT ? fmtTW(CLOSE_AT) : '待公告',
       '.js-deadline-short': CLOSE_AT ? fmtMD(CLOSE_AT) : '',
+      '.js-late-deadline': C.lateDeadline ? fmtTW(new Date(C.lateDeadline)) : '',
       '.js-early': early,
       '.js-chip': money(C.chipDeposit),
       '.js-ship': money(C.shipping.student) + '／' + money(C.shipping.guest),
@@ -201,8 +210,10 @@
     var ph = phaseNow();
     var pill = $('#phaseText');
     pill.setAttribute('data-phase', ph);
-    pill.textContent = ph === 'closed' ? '已截止' : ph === 'open' ? (TEST_MODE ? '測試模式' : '收單中') : '即將開放';
+    pill.textContent = ph === 'closed' ? '已截止' : ph === 'open' ? (TEST_MODE ? '測試模式' : LATE_MODE ? '補填中' : '收單中') : '即將開放';
     $('#testBar').hidden = !TEST_MODE;
+    if ($('#lateBar')) $('#lateBar').hidden = !LATE_MODE;
+    if ($('#lateNote')) $('#lateNote').hidden = !LATE_MODE;
     renderCountdown();
     if (ph === currentPhase) return;
     currentPhase = ph;
@@ -230,8 +241,8 @@
       return;
     }
     if (ph === 'closed') {
-      $('#gateTitle').textContent = 'NID 團報已截止';
-      $('#gateText').textContent = '本次團報已在 ' + fmtTW(CLOSE_AT) + ' 收單，謝謝大家！如有問題請洽' + C.contact + '。';
+      $('#gateTitle').textContent = LATE_MODE ? 'NID 團報補填已截止' : 'NID 團報已截止';
+      $('#gateText').textContent = (LATE_MODE ? '補填連結已在 ' + fmtTW(CLOSE_AT) + ' 截止' : '本次團報已在 ' + fmtTW(CLOSE_AT) + ' 收單') + '，謝謝大家！如有問題請洽' + C.contact + '。';
       closeModal($('#reviewModal'));
     } else if (ph === 'before') {
       $('#gateTitle').textContent = '匯款回報 ' + fmtTW(OPEN_AT) + ' 開放';
@@ -524,6 +535,7 @@
     data.submittedAt = new Date().toISOString();
     data.website = val('f-website');
     data.test = TEST_MODE;
+    data.late = LATE_MODE;
     data.ua = navigator.userAgent.slice(0, 180);
     return data;
   }
@@ -591,7 +603,8 @@
             ? '你的匯款回報已經送出了（剛剛排隊時已經送進去），不用再送一次。對帳完成後會寄信給你。'
             : '這位（同姓名、同手機）已經回報過了，不用再送一次。要修改資料請洽' + C.contact + '。';
         }
-        if (!res.ok && res.code === 'CLOSED') res.message = 'NID 團報已在 ' + (CLOSE_AT ? fmtTW(CLOSE_AT) : '截止時間') + ' 收單，這筆資料沒有送出。';
+        if (!res.ok && res.code === 'CLOSED') res.message = (LATE_MODE ? 'NID 團報補填已在 ' : 'NID 團報已在 ') + (CLOSE_AT ? fmtTW(CLOSE_AT) : '截止時間') + (LATE_MODE ? ' 截止' : ' 收單') + '，這筆資料沒有送出。';
+        if (!res.ok && res.code === 'NOT_LISTED' && !res.message) res.message = '這個補填連結只收全統已報名、還沒填匯款回報的團員（姓名、手機要跟全統一樣），資料沒有送出。有問題請洽' + C.contact + '。';
         if (!res.ok && res.code === 'NOT_OPEN') res.message = '匯款回報還沒開放，' + (OPEN_AT ? fmtTW(OPEN_AT) : '開放時間') + ' 開始收件。';
         finish(res);
       }).catch(function () {
